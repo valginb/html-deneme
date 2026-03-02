@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burak's Master Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --dark3: #222222;
+    --gray-dark: #2d2d2d;
+    --gray: #4a4a4a;
+    --gray-mid: #666666;
+    --gray-light: #999999;
+    --gray-pale: #cccccc;
+    --bordo: #6b1a1a;
+    --bordo-mid: #8b2020;
+    --bordo-bright: #a63030;
+    --bordo-light: #c44040;
+    --bordo-glow: #d4504030;
+    --gold: #b8960a;
+    --gold-dim: #8a6e08;
+    --white: #f0ece6;
+    --cream: #e8e0d4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #3a0a0a 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, #1a0505 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, #2a0808 0%, transparent 40%),
+      var(--black);
+    z-index: 0;
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--bordo)15 1px, transparent 1px),
+      linear-gradient(90deg, var(--bordo)15 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.12;
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; text-align: center; }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--bordo-light);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeIn 1s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(42px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    animation: slideUp 1s ease 0.2s both;
+  }
+
+  .hero-title span.name {
+    display: block;
+    background: linear-gradient(135deg, var(--white) 0%, var(--bordo-light) 50%, var(--bordo-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px var(--bordo)80);
+  }
+
+  .hero-title span.sub {
+    display: block;
+    font-size: 0.38em;
+    letter-spacing: 8px;
+    color: var(--gray-mid);
+    -webkit-text-fill-color: var(--gray-mid);
+    font-weight: 400;
+    margin-top: 16px;
+  }
+
+  .hero-divider {
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--bordo-bright), transparent);
+    margin: 30px auto;
+    animation: fadeIn 1s ease 0.6s both;
+  }
+
+  .hero-desc {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gray-pale);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    animation: fadeIn 1s ease 0.8s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeIn 1s ease 1s both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--bordo-light);
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+    animation: pulse 2s infinite;
+  }
+
+  /* ─── PHASE INDICATOR ─── */
+  .phase-bar {
+    background: var(--dark2);
+    border-top: 1px solid var(--gray-dark);
+    border-bottom: 1px solid var(--gray-dark);
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .phase-item {
+    flex: 1;
+    min-width: 200px;
+    max-width: 340px;
+    padding: 24px 30px;
+    border-right: 1px solid var(--gray-dark);
+    text-align: center;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .phase-item:last-child { border-right: none; }
+  .phase-item:hover { background: var(--dark3); }
+
+  .phase-figure {
+    font-size: 52px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 10px #00000080);
+  }
+
+  .phase-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bordo-light);
+    margin-bottom: 6px;
+  }
+
+  .phase-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .phase-desc {
+    font-size: 14px;
+    color: var(--gray-light);
+    font-style: italic;
+  }
+
+  .phase-days {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--bordo-bright);
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--bordo-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -1px;
+  }
+
+  .section-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--bordo-bright), transparent);
+    margin: 20px auto 0;
+  }
+
+  /* ─── SCHEDULE CARDS ─── */
+  .week-phase {
+    margin-bottom: 60px;
+    border: 1px solid var(--gray-dark);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .week-phase::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--phase-color, var(--bordo));
+  }
+
+  .week-phase.phase-1 { --phase-color: #5a4040; }
+  .week-phase.phase-2 { --phase-color: var(--bordo-mid); }
+  .week-phase.phase-3 { --phase-color: var(--bordo-light); }
+
+  .week-phase-header {
+    background: var(--dark2);
+    padding: 24px 30px 24px 36px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--gray-dark);
+    transition: background 0.2s;
+  }
+
+  .week-phase-header:hover { background: var(--dark3); }
+
+  .phase-icon { font-size: 36px; }
+
+  .week-phase-meta { flex: 1; }
+
+  .week-phase-name {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .week-phase-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gray-mid);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .week-phase-toggle {
+    font-size: 20px;
+    color: var(--bordo-light);
+    transition: transform 0.3s;
+  }
+
+  .week-phase.open .week-phase-toggle { transform: rotate(180deg); }
+
+  .week-phase-body {
+    display: none;
+    padding: 30px 30px 30px 36px;
+    background: var(--dark);
+  }
+
+  .week-phase.open .week-phase-body { display: block; }
+
+  /* DAY CARDS */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .day-card {
+    background: var(--dark2);
+    border: 1px solid var(--gray-dark);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .day-card:hover {
+    border-color: var(--bordo);
+    transform: translateY(-2px);
+  }
+
+  .day-card-header {
+    background: var(--dark3);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--gray-dark);
+  }
+
+  .day-card-icon { font-size: 20px; }
+
+  .day-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    flex: 1;
+  }
+
+  .day-card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--bordo-light);
+    text-transform: uppercase;
+  }
+
+  .day-card-body { padding: 16px 18px; display: none; }
+  .day-card.open .day-card-body { display: block; }
+  .day-card.open .day-card-header { border-bottom: 1px solid var(--bordo)40; }
+
+  .schedule-row {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-dark)50;
+    align-items: flex-start;
+  }
+
+  .schedule-row:last-child { border-bottom: none; }
+
+  .schedule-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--bordo-light);
+    min-width: 75px;
+    letter-spacing: 0.5px;
+    padding-top: 2px;
+  }
+
+  .schedule-icon { font-size: 14px; min-width: 20px; }
+
+  .schedule-task {
+    font-size: 14px;
+    color: var(--cream);
+    line-height: 1.4;
+  }
+
+  .schedule-note {
+    font-size: 12px;
+    color: var(--gray-mid);
+    font-style: italic;
+  }
+
+  /* ─── RULES ─── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .rule-card {
+    background: var(--dark2);
+    border: 1px solid var(--gray-dark);
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .rule-card:hover { border-color: var(--bordo); }
+
+  .rule-num {
+    font-family: 'Cinzel', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--bordo)30;
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    line-height: 1;
+  }
+
+  .rule-icon { font-size: 28px; margin-bottom: 10px; }
+
+  .rule-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bordo-light);
+    margin-bottom: 8px;
+  }
+
+  .rule-text {
+    font-size: 14px;
+    color: var(--gray-pale);
+    line-height: 1.5;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-list { max-width: 700px; margin: 0 auto; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--gray-dark);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 20px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+
+  .faq-q:hover { color: var(--bordo-light); }
+
+  .faq-q-icon { font-size: 18px; color: var(--bordo-light); min-width: 24px; }
+
+  .faq-q-text {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .faq-q-arrow {
+    font-size: 12px;
+    color: var(--bordo-light);
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-q-arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    padding: 0 0 20px 40px;
+    display: none;
+    font-size: 15px;
+    color: var(--gray-pale);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .faq-item.open .faq-a { display: block; }
+
+  /* ─── PROGRESS ─── */
+  .progress-section {
+    background: var(--dark2);
+    border-top: 1px solid var(--gray-dark);
+    border-bottom: 1px solid var(--gray-dark);
+    padding: 60px 20px;
+  }
+
+  .progress-track {
+    max-width: 800px;
+    margin: 40px auto 0;
+    position: relative;
+  }
+
+  .progress-line {
+    height: 2px;
+    background: var(--gray-dark);
+    position: absolute;
+    top: 30px;
+    left: 5%;
+    right: 5%;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5a4040, var(--bordo-mid), var(--bordo-light));
+    width: 0%;
+    transition: width 1.5s ease;
+  }
+
+  .progress-nodes {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .progress-node {
+    text-align: center;
+    width: 80px;
+  }
+
+  .node-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--gray-dark);
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 12px;
+    transition: border-color 0.5s, box-shadow 0.5s;
+  }
+
+  .node-circle.active {
+    border-color: var(--bordo-light);
+    box-shadow: 0 0 20px var(--bordo-glow);
+  }
+
+  .node-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+  }
+
+  /* ─── CONTINUATION ─── */
+  .continuation {
+    background: linear-gradient(180deg, var(--black) 0%, #0f0203 50%, var(--black) 100%);
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .continuation::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 50%, var(--bordo)20 0%, transparent 70%);
+  }
+
+  .continuation-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+
+  .continuation-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+
+  .continuation-sub {
+    font-size: 18px;
+    color: var(--gray-light);
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  .next-phases {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+  }
+
+  .next-phase-card {
+    background: var(--dark2);
+    border: 1px solid var(--bordo)40;
+    padding: 20px 24px;
+    min-width: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .next-phase-card::after {
+    content: 'LOCKED';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--bordo-bright);
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  .next-phase-figure { font-size: 36px; margin-bottom: 8px; filter: grayscale(0.6); }
+
+  .next-phase-name {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-pale);
+  }
+
+  .next-phase-days {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  .manifesto {
+    border-top: 1px solid var(--bordo)30;
+    padding-top: 40px;
+  }
+
+  .manifesto-text {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--gray-pale);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .manifesto-sig {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--bordo-light);
+    text-transform: uppercase;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--gray-dark);
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .footer-text span { color: var(--bordo-light); }
+
+  /* ─── DIVIDERS ─── */
+  .fancy-divider {
+    text-align: center;
+    padding: 20px 0;
+    color: var(--bordo)40;
+    font-size: 12px;
+    letter-spacing: 8px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px var(--bordo)40; }
+    50% { box-shadow: 0 0 30px var(--bordo)80; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--bordo); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">⚔️ &nbsp; Ramazan Disiplin Protokolü — 2026 &nbsp; ⚔️</div>
+    <h1 class="hero-title">
+      <span class="name">DEMIR IRADEYLE</span>
+      <span class="sub">Burak'ın 19 Günlük Dönüşüm Protokolü</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">"Zayıftan güçlüye. Karanlıktan ışığa. Bu yolculuk 19 günde yazılır."</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">19</div>
+        <div class="stat-label">Gün</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Faz</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Hedef</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Burak</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ &nbsp; Scroll &nbsp; ↓</div>
+</section>
+
+<!-- ═══════════════════════════════ PHASES ═══════════════════════════════ -->
+<div class="phase-bar">
+  <div class="phase-item">
+    <div class="phase-figure">🕯️</div>
+    <div class="phase-label">Faz I — Gün 1–7</div>
+    <div class="phase-title">Uyanış</div>
+    <div class="phase-desc">"Henüz ham, ama yola çıkmış biri."</div>
+    <div class="phase-days">Alışma · Temel kurulum · İrade filizi</div>
+  </div>
+  <div class="phase-item">
+    <div class="phase-figure">⚔️</div>
+    <div class="phase-label">Faz II — Gün 8–14</div>
+    <div class="phase-title">Çelik</div>
+    <div class="phase-desc">"Rutini omurgası olan bir savaşçı."</div>
+    <div class="phase-days">Güç · Odak · Momentum</div>
+  </div>
+  <div class="phase-item">
+    <div class="phase-figure">🔱</div>
+    <div class="phase-label">Faz III — Gün 15–19</div>
+    <div class="phase-title">Donanımlı</div>
+    <div class="phase-desc">"Tam kapasitede çalışan bir makine."</div>
+    <div class="phase-days">Hakimiyet · Sürdürülebilirlik · Zafer</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SCHEDULE ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">📅 Günlük Program</div>
+    <h2 class="section-title">19 Günün Haritası</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- FAZ I -->
+  <div class="week-phase phase-1 reveal" id="phase1">
+    <div class="week-phase-header" onclick="togglePhase('phase1')">
+      <div class="phase-icon">🕯️</div>
+      <div class="week-phase-meta">
+        <div class="week-phase-name">FAZ I — Uyanış &nbsp; <span style="font-size:14px;color:var(--gray-mid);">Gün 1–7</span></div>
+        <div class="week-phase-sub">GÜN 1 · 2 · 3 · 4 · 5 · 6 · 7 — Alışma dönemi. Zorlanmak normal, bırakmak değil.</div>
+      </div>
+      <div class="week-phase-toggle">▼</div>
+    </div>
+    <div class="week-phase-body">
+      <p style="font-style:italic;color:var(--gray-mid);margin-bottom:24px;">💡 Bu fazda kendinle savaşma — sadece alış. Sistem kurulmaktadır. Mükemmellik beklenmiyor, tutarlılık bekleniyor.</p>
+      <div class="day-grid">
+
+        <!-- NORMAL GÜN FAZ1 -->
+        <div class="day-card">
+          <div class="day-card-header" onclick="toggleDay(this)">
+            <div class="day-card-icon">🕯️</div>
+            <div class="day-card-title">Normal Gün</div>
+            <div class="day-card-tag">Pzt / Salı / Perş–Paz</div>
+          </div>
+          <div class="day-card-body">
+            <div class="schedule-row">
+              <div class="schedule-time">09:00</div>
+              <div class="schedule-icon">☀️</div>
+              <div><div class="schedule-task">Uyanış — yüz yıkama</div><div class="schedule-note">Telefona bakma, 5 derin nefes al</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">09:30</div>
+              <div class="schedule-icon">🔥</div>
+              <div><div class="schedule-task">Kendi İşin — Ana Blok</div><div class="schedule-note">Günün en taze 2 saati buraya. Somut adım at: araştır, yaz, üret, dene.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">11:30</div>
+              <div class="schedule-icon">📚</div>
+              <div><div class="schedule-task">Ödev / Ders</div><div class="schedule-note">Deadline'ı olan işler. Odaklanmış 1 saat — dağılma.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">12:30</div>
+              <div class="schedule-icon">💤</div>
+              <div><div class="schedule-task">Öğle Molası</div><div class="schedule-note">1–1.5 saat. Çalar saat kur. Beyin şarj oluyor.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">14:00</div>
+              <div class="schedule-icon">🔥</div>
+              <div><div class="schedule-task">Kendi İşin — İkinci Blok</div><div class="schedule-note">Sabah devamı ya da yeni bir konu. 90 dk. Toplam günlük: ~3.5 saat iş.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:30</div>
+              <div class="schedule-icon">🏃</div>
+              <div><div class="schedule-task">Spor — Diz Egzersizi</div><div class="schedule-note">1 saat. İftar öncesi vücut aktif — hem iyi hissettiriyor hem iştahı dengeler.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">16:30</div>
+              <div class="schedule-icon">🚿</div>
+              <div><div class="schedule-task">Duş & Dinlenme</div><div class="schedule-note">—</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">17:00</div>
+              <div class="schedule-icon">🎧</div>
+              <div><div class="schedule-task">İngilizce — Günlük Blok (45 dk)</div><div class="schedule-note">Pzt/Cum: Dinleme &nbsp;|&nbsp; Salı/Perş: Yazma &nbsp;|&nbsp; Cmt/Paz: Konuşma — Anki her gün 15 dk içinde</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">18:30</div>
+              <div class="schedule-icon">🌙</div>
+              <div><div class="schedule-task">İftar Hazırlığı</div><div class="schedule-note">Sakin, huzurlu geçir</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:00</div>
+              <div class="schedule-icon">🍽️</div>
+              <div><div class="schedule-task" style="color:var(--bordo-light);font-weight:600;">İFTAR</div><div class="schedule-note">Yavaş ye, sindirimi düşün</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:30</div>
+              <div class="schedule-icon">📖</div>
+              <div><div class="schedule-task">Hafif Okuma / Serbest</div><div class="schedule-note">—</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÇARŞAMBA FAZ1 -->
+        <div class="day-card">
+          <div class="day-card-header" onclick="toggleDay(this)">
+            <div class="day-card-icon">🏫</div>
+            <div class="day-card-title">Çarşamba — Okul</div>
+            <div class="day-card-tag">Haftalık 1 gün</div>
+          </div>
+          <div class="day-card-body">
+            <div class="schedule-row">
+              <div class="schedule-time">09:00</div>
+              <div class="schedule-icon">☀️</div>
+              <div><div class="schedule-task">Uyanış & Hazırlanma</div><div class="schedule-note">Hızlı ama sakin</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Yolda</div>
+              <div class="schedule-icon">🎧</div>
+              <div><div class="schedule-task">İngilizce Podcast</div><div class="schedule-note">Pasif öğrenme — yolu değerlendir</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Okul</div>
+              <div class="schedule-icon">🏫</div>
+              <div><div class="schedule-task">Tam Gün Okul</div><div class="schedule-note">Derse odaklan, not al</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Akşam</div>
+              <div class="schedule-icon">🏃</div>
+              <div><div class="schedule-task">30–45 dk Diz Egzersizi</div><div class="schedule-note">Kısa ama yapıyorsun — bu önemli</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">18:30</div>
+              <div class="schedule-icon">🌙</div>
+              <div><div class="schedule-task">İftar Hazırlığı</div><div class="schedule-note">—</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:00</div>
+              <div class="schedule-icon">🍽️</div>
+              <div><div class="schedule-task" style="color:var(--bordo-light);font-weight:600;">İFTAR</div><div class="schedule-note">—</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:30</div>
+              <div class="schedule-icon">📋</div>
+              <div><div class="schedule-task">Ertesi Güne Hazırlık</div><div class="schedule-note">Ödev, notlar — max 1 saat</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FAZ II -->
+  <div class="week-phase phase-2 reveal" id="phase2">
+    <div class="week-phase-header" onclick="togglePhase('phase2')">
+      <div class="phase-icon">⚔️</div>
+      <div class="week-phase-meta">
+        <div class="week-phase-name">FAZ II — Çelik &nbsp; <span style="font-size:14px;color:var(--gray-mid);">Gün 8–14</span></div>
+        <div class="week-phase-sub">GÜN 8 · 9 · 10 · 11 · 12 · 13 · 14 — Rutin oturmuş. Şimdi derinleş.</div>
+      </div>
+      <div class="week-phase-toggle">▼</div>
+    </div>
+    <div class="week-phase-body">
+      <p style="font-style:italic;color:var(--gray-mid);margin-bottom:24px;">⚔️ Bu fazda sistem seni taşımaya başlar. İrade harcamak yerine birikmektedir. İngilizce bloklarını rotate et: gün aşırı konuşma ve yazma değiştir.</p>
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-card-header" onclick="toggleDay(this)">
+            <div class="day-card-icon">⚔️</div>
+            <div class="day-card-title">Normal Gün — FAZ II</div>
+            <div class="day-card-tag">Güçlenme Dönemi</div>
+          </div>
+          <div class="day-card-body">
+            <div class="schedule-row">
+              <div class="schedule-time">09:00</div>
+              <div class="schedule-icon">🌅</div>
+              <div><div class="schedule-task">Uyanış — 2 dk niyetleme</div><div class="schedule-note">"Bugün ne yapacağım?" Yaz.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">09:15</div>
+              <div class="schedule-icon">🔥</div>
+              <div><div class="schedule-task">Kendi İşin — Derin Çalışma</div><div class="schedule-note">2 saat kesintisiz. Telefon uzakta. Somut üret — düşünme değil, yapma modu.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">11:15</div>
+              <div class="schedule-icon">📚</div>
+              <div><div class="schedule-task">Ödev — En Ağır Görev</div><div class="schedule-note">75 dk blok. Bitir, üzerinde durma.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">12:30</div>
+              <div class="schedule-icon">💤</div>
+              <div><div class="schedule-task">Öğle Molası</div><div class="schedule-note">Max 1 saat — ekranı bırak, ger</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">13:30</div>
+              <div class="schedule-icon">🔥</div>
+              <div><div class="schedule-task">Kendi İşin — İkinci Blok</div><div class="schedule-note">90 dk. Sabah başladığının devamı. Toplam ~3.5 saat iş bugün.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:00</div>
+              <div class="schedule-icon">🎧</div>
+              <div><div class="schedule-task">İngilizce — Günlük Blok (45 dk)</div><div class="schedule-note">Rotate sistemi: Pzt/Cum Dinleme · Salı/Perş Yazma · Cmt/Paz Konuşma</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:45</div>
+              <div class="schedule-icon">🏃</div>
+              <div><div class="schedule-task">Spor — 1 Saat Diz Protokolü</div><div class="schedule-note">Setleri artır, formu koru</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">16:45</div>
+              <div class="schedule-icon">📖</div>
+              <div><div class="schedule-task">Serbest / Okuma</div><div class="schedule-note">—</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">18:30</div>
+              <div class="schedule-icon">🌙</div>
+              <div><div class="schedule-task">İftar Hazırlığı</div><div class="schedule-note">—</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:00</div>
+              <div class="schedule-icon">🍽️</div>
+              <div><div class="schedule-task" style="color:var(--bordo-light);font-weight:600;">İFTAR</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">20:00</div>
+              <div class="schedule-icon">📝</div>
+              <div><div class="schedule-task">Gün Sonu Değerlendirme</div><div class="schedule-note">Ne yaptın, ne yapmadın — 10 dk</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-card-header" onclick="toggleDay(this)">
+            <div class="day-card-icon">🏫</div>
+            <div class="day-card-title">Çarşamba — FAZ II</div>
+            <div class="day-card-tag">Okul Günü</div>
+          </div>
+          <div class="day-card-body">
+            <div class="schedule-row">
+              <div class="schedule-time">09:00</div>
+              <div class="schedule-icon">☀️</div>
+              <div><div class="schedule-task">Uyanış & Hazırlanma</div><div class="schedule-note">Niyetini belirle</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Yolda</div>
+              <div class="schedule-icon">🎧</div>
+              <div><div class="schedule-task">Podcast + Kelime Tekrar</div><div class="schedule-note">Anki gözden geçir</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Okul</div>
+              <div class="schedule-icon">🏫</div>
+              <div><div class="schedule-task">Tam Gün — Aktif Katılım</div><div class="schedule-note">Sorular sor, not tut</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Akşam</div>
+              <div class="schedule-icon">🏃</div>
+              <div><div class="schedule-task">45 dk Egzersiz</div><div class="schedule-note">Yorgun da olsan — kısa kısa</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:00</div>
+              <div class="schedule-icon">🍽️</div>
+              <div><div class="schedule-task" style="color:var(--bordo-light);font-weight:600;">İFTAR</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAZ III -->
+  <div class="week-phase phase-3 reveal" id="phase3">
+    <div class="week-phase-header" onclick="togglePhase('phase3')">
+      <div class="phase-icon">🔱</div>
+      <div class="week-phase-meta">
+        <div class="week-phase-name">FAZ III — Donanımlı &nbsp; <span style="font-size:14px;color:var(--gray-mid);">Gün 15–19</span></div>
+        <div class="week-phase-sub">GÜN 15 · 16 · 17 · 18 · 19 — Zirve. Kapasite tam. Bırakma.</div>
+      </div>
+      <div class="week-phase-toggle">▼</div>
+    </div>
+    <div class="week-phase-body">
+      <p style="font-style:italic;color:var(--gray-mid);margin-bottom:24px;">🔱 Bu fazda program sana hizmet ediyor — sen programa değil. Tempoyu koru, küçük iyileştirmeler ekle. Son 5 gün, hayatın geri kalanı için temel atıyor.</p>
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-card-header" onclick="toggleDay(this)">
+            <div class="day-card-icon">🔱</div>
+            <div class="day-card-title">Normal Gün — FAZ III</div>
+            <div class="day-card-tag">Hakimiyet Dönemi</div>
+          </div>
+          <div class="day-card-body">
+            <div class="schedule-row">
+              <div class="schedule-time">09:00</div>
+              <div class="schedule-icon">⚡</div>
+              <div><div class="schedule-task">Güçlü Uyanış</div><div class="schedule-note">Günlük niyetleme + kısa günlük yaz</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">09:15</div>
+              <div class="schedule-icon">🔥</div>
+              <div><div class="schedule-task">Kendi İşin — Tam Odak</div><div class="schedule-note">2 saat. Artık bu blok için irade harcamıyorsun — otomatik.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">11:15</div>
+              <div class="schedule-icon">📚</div>
+              <div><div class="schedule-task">Ödev — Hızlı Bitir</div><div class="schedule-note">Bu fazda ödev artık engel değil, rutin. 60–75 dk.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">12:30</div>
+              <div class="schedule-icon">💤</div>
+              <div><div class="schedule-task">Öğle Dinlenmesi</div><div class="schedule-note">Max 1 saat</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">13:30</div>
+              <div class="schedule-icon">🔥</div>
+              <div><div class="schedule-task">Kendi İşin — Zirve Bloğu</div><div class="schedule-note">2 saat. Bu fazda bir şeyler somutlaşmaya başlıyor. Toplam: ~4 saat iş.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">15:30</div>
+              <div class="schedule-icon">🎧</div>
+              <div><div class="schedule-task">İngilizce — Günlük Blok (45 dk)</div><div class="schedule-note">Rotate sistemi devam. Bu fazda mock test ekle haftada 1 kez.</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">16:15</div>
+              <div class="schedule-icon">🏃</div>
+              <div><div class="schedule-task">Spor — Güçlenmiş Program</div><div class="schedule-note">1 saat + esneme rutin ekle</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">17:15</div>
+              <div class="schedule-icon">🎯</div>
+              <div><div class="schedule-task">Serbest — Kaliteli Zaman</div><div class="schedule-note">Ekran değil, gerçek dinlenme</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">18:30</div>
+              <div class="schedule-icon">🌙</div>
+              <div><div class="schedule-task">İftar Hazırlığı</div><div class="schedule-note">—</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:00</div>
+              <div class="schedule-icon">🍽️</div>
+              <div><div class="schedule-task" style="color:var(--bordo-light);font-weight:600;">İFTAR</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">20:00</div>
+              <div class="schedule-icon">🏆</div>
+              <div><div class="schedule-task">Günlük Zafer Kaydı</div><div class="schedule-note">3 şey yaptın bugün. Yaz. Hisset.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-card-header" onclick="toggleDay(this)">
+            <div class="day-card-icon">🏫</div>
+            <div class="day-card-title">Çarşamba — FAZ III</div>
+            <div class="day-card-tag">Tam Donanımlı</div>
+          </div>
+          <div class="day-card-body">
+            <div class="schedule-row">
+              <div class="schedule-time">09:00</div>
+              <div class="schedule-icon">⚡</div>
+              <div><div class="schedule-task">Hızlı & Güçlü Başlangıç</div><div class="schedule-note">Artık rutin — otomatik</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Yolda</div>
+              <div class="schedule-icon">🎧</div>
+              <div><div class="schedule-task">İngilizce + Motivasyon Içerik</div><div class="schedule-note">Dinle ve gün içinde uygula</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Okul</div>
+              <div class="schedule-icon">🏆</div>
+              <div><div class="schedule-task">Tam Gün — Lider Modunda</div><div class="schedule-note">Aktif kat, soru sor, öğret</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">Akşam</div>
+              <div class="schedule-icon">🏃</div>
+              <div><div class="schedule-task">1 Saat Egzersiz</div><div class="schedule-note">Artık yorgunluk bahane değil</div></div>
+            </div>
+            <div class="schedule-row">
+              <div class="schedule-time">19:00</div>
+              <div class="schedule-icon">🍽️</div>
+              <div><div class="schedule-task" style="color:var(--bordo-light);font-weight:600;">İFTAR — Hak Edilmiş</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ RULES ═══════════════════════════════ -->
+<div style="background:var(--dark2);border-top:1px solid var(--gray-dark);border-bottom:1px solid var(--gray-dark);padding:60px 20px;">
+  <div class="section" style="padding-top:0;padding-bottom:0;">
+    <div class="section-header reveal">
+      <div class="section-tag">📜 Temel Kurallar</div>
+      <h2 class="section-title">Programın Kanunları</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="rules-grid reveal">
+      <div class="rule-card">
+        <div class="rule-num">01</div>
+        <div class="rule-icon">📵</div>
+        <div class="rule-title">Sabah Telefon Yok</div>
+        <div class="rule-text">Uyanıştan itibaren ilk 30 dakika telefona bakmak yasak. Gün senin, algoritma değil.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">02</div>
+        <div class="rule-icon">🔁</div>
+        <div class="rule-title">Günde 1 Gün Kaçırma Kuralı</div>
+        <div class="rule-text">Bir günü kaçırırsan ol, ama hiçbir zaman üst üste 2 gün kaçırma. Bir gün düşmek kaza, iki gün düşmek seçim.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">03</div>
+        <div class="rule-icon">🏃</div>
+        <div class="rule-title">Spor Müzakere Edilmez</div>
+        <div class="rule-text">Yorgun, isteksiz, sıkılmış — fark etmez. 1 saat egzersiz tamamlanır. Zihin beden peşinden gelir.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">04</div>
+        <div class="rule-icon">🇬🇧</div>
+        <div class="rule-title">İngilizce Her Gün</div>
+        <div class="rule-text">Çarşamba dahil, her gün minimum 30 dk İngilizce maruziyeti. Yolda podcast sayılır.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">05</div>
+        <div class="rule-icon">📝</div>
+        <div class="rule-title">Gün Sonu Değerlendirme</div>
+        <div class="rule-text">Sadece 3 soru: Ne yaptım? Neyi eksik yaptım? Yarın ne yapacağım? 10 dakika, her gece.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">06</div>
+        <div class="rule-icon">🍽️</div>
+        <div class="rule-title">İftar Hakkı Kazanılır</div>
+        <div class="rule-text">İftara oturduğunda o güne gerçekten emek harcamış olman lazım. Bu zihniyetle ye.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PROGRESS ═══════════════════════════════ -->
+<div class="progress-section">
+  <div style="max-width:800px;margin:0 auto;text-align:center;">
+    <div class="section-tag">📈 Dönüşüm Yolculuğu</div>
+    <h2 class="section-title" style="font-family:'Cinzel',serif;font-size:clamp(24px,4vw,40px);">19 Günde Burak</h2>
+    <div class="section-line"></div>
+    <div class="progress-track" style="margin-top:50px;">
+      <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-nodes">
+        <div class="progress-node">
+          <div class="node-circle active" id="node0">🕯️</div>
+          <div class="node-label">Başlangıç</div>
+        </div>
+        <div class="progress-node">
+          <div class="node-circle" id="node1">📚</div>
+          <div class="node-label">Gün 3</div>
+        </div>
+        <div class="progress-node">
+          <div class="node-circle" id="node2">⚡</div>
+          <div class="node-label">Gün 7</div>
+        </div>
+        <div class="progress-node">
+          <div class="node-circle" id="node3">⚔️</div>
+          <div class="node-label">Gün 14</div>
+        </div>
+        <div class="progress-node">
+          <div class="node-circle" id="node4">🔱</div>
+          <div class="node-label">Gün 19</div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--gray-mid);font-style:italic;margin-top:30px;font-size:15px;">Her geçen gün, versiyon farkı büyüyor.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ FAQ ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">❓ Sık Sorulan Sorular</div>
+    <h2 class="section-title">SSS</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="faq-list reveal">
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-icon">😩</span>
+        <span class="faq-q-text">Bir günü tamamen kaçırırsam ne olur?</span>
+        <span class="faq-q-arrow">▼</span>
+      </div>
+      <div class="faq-a">Hiçbir şey olmaz — bir kez. Kendinle hesaplaşma, savaşma. Sadece ertesi gün programına geri dön. Asıl tehlike "zaten bozuldu" düşüncesiyle devamını da bırakmak. O düşünceyi gördüğünde hemen işaretle ve reddet.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-icon">🤔</span>
+        <span class="faq-q-text">Öğle uykusu yapabilir miyim?</span>
+        <span class="faq-q-arrow">▼</span>
+      </div>
+      <div class="faq-a">Evet, hem de önerilir. Özellikle oruç döneminde öğle molası 1–1.5 saate kadar normaldir. Ama sınır koy: çalar saat kur. Sonsuz bir uykuya dönmemeli.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-icon">💪</span>
+        <span class="faq-q-text">Diz egzersizini hangi hareketlerle yapayım?</span>
+        <span class="faq-q-arrow">▼</span>
+      </div>
+      <div class="faq-a">Temel olarak: duvar squat, terminal knee extension (TKE), terminal leg curl, straight leg raise, mini squat. Bunları bir fizyoterapist ile belirlemenizi kesinlikle öneririm — diz sorunlarında hareket seçimi kişiye özeldir. 1 saati şöyle bölebilirsin: 10 dk ısınma, 40 dk ana egzersizler, 10 dk esneme ve soğuma.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-icon">🇬🇧</span>
+        <span class="faq-q-text">İngilizce için hangi kaynakları kullanmalıyım?</span>
+        <span class="faq-q-arrow">▼</span>
+      </div>
+      <div class="faq-a">Dinleme için: BBC Learning English, 6 Minute English, TED Talks. Kelime için: Anki (kendi deste oluştur) veya Quizlet. Yazma için: sınav pratik kitapları veya Cambridge IELTS/YDT formatları. Konuşma için: shadowing yöntemi (duyduğunu hemen tekrar et), YouTube'da "shadowing English" ara.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-icon">💼</span>
+        <span class="faq-q-text">"Kendi işim" kısmında tam olarak ne yapmalıyım?</span>
+        <span class="faq-q-arrow">▼</span>
+      </div>
+      <div class="faq-a">Bu bloğun amacı seni düşünen ve yapan biri haline getirmek. Günlük not defteri tut: bugün ne öğrendim, hangi fikrim var, bir sonraki adım ne? Beyni boşalt kağıda. Araştırma yap, küçük denemeler yap. "Üzerine düşünmek" somut çıktı üretmek anlamına gelmeli.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-icon">⏰</span>
+        <span class="faq-q-text">09:30 yerine 10:30'da kalksam program bozulur mu?</span>
+        <span class="faq-q-arrow">▼</span>
+      </div>
+      <div class="faq-a">Hayır. Saatler kılavuz, kural değil. Önemli olan blokların sırasını ve süresini korumak. 1 saat geç kalktıysan her şeyi 1 saat kaydır. Tutarlılık, dakiklik değil.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-icon">🎯</span>
+        <span class="faq-q-text">19 gün sonra ne olacak?</span>
+        <span class="faq-q-arrow">▼</span>
+      </div>
+      <div class="faq-a">Bu programın asıl amacı 19 günlük bir sprint değil — kalıcı bir altyapı kurmak. 19 gün sonunda rutin sana yabancı gelmeyecek. Onu taşıyacak bir versiyon olacaksın. Ramazan sona erdiğinde programın çerçevesi devam eder, sadece öğle yemeği eklenir.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ CONTINUATION ═══════════════════════════════ -->
+<div class="continuation">
+  <div class="continuation-inner">
+    <div class="section-tag" style="margin-bottom:16px;">🚀 Program Devam Ediyor</div>
+    <h2 class="continuation-title">Bu Sadece Başlangıç</h2>
+    <p class="continuation-sub">19 gün biter. Ama Burak bitmez.</p>
+
+    <div class="next-phases">
+      <div class="next-phase-card">
+        <div class="next-phase-figure">🌙</div>
+        <div class="next-phase-name">Ramazan Sonu</div>
+        <div class="next-phase-days">Gün 20–30</div>
+      </div>
+      <div class="next-phase-card">
+        <div class="next-phase-figure">🧠</div>
+        <div class="next-phase-name">Sınav Modu</div>
+        <div class="next-phase-days">Gün 31–60</div>
+      </div>
+      <div class="next-phase-card">
+        <div class="next-phase-figure">🏆</div>
+        <div class="next-phase-name">İleri Seviye</div>
+        <div class="next-phase-days">Gün 61+</div>
+      </div>
+    </div>
+
+    <div class="manifesto">
+      <p class="manifesto-text">
+        "Her sabah uyandığında bir önceki Burak'ı geride bırakıyorsun. O kişi artık senin geçmişin. Bu program sona erdiğinde geriye bakan biri olacaksın — ve baktığında göreceksin: tam burada, bu 19 günde, her şey değişti."
+      </p>
+      <div class="manifesto-sig">— Burak'ın Dönüşüm Protokolü, Ramazan 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">
+    Burak'ın Dönüşüm Protokolü &nbsp;·&nbsp; <span>Ramazan 2026</span> &nbsp;·&nbsp; <span>19 Gün · 3 Faz · 1 Hedef</span>
+  </div>
+</footer>
+
+<script>
+  // Toggle phase sections
+  function togglePhase(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  // Toggle day cards
+  function toggleDay(header) {
+    const card = header.closest('.day-card');
+    card.classList.toggle('open');
+  }
+
+  // Toggle FAQ
+  function toggleFaq(qEl) {
+    const item = qEl.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Progress bar animation on scroll
+  const progressSection = document.querySelector('.progress-section');
+  const progressObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      const fill = document.getElementById('progressFill');
+      fill.style.width = '100%';
+      const nodes = ['node0','node1','node2','node3','node4'];
+      nodes.forEach((id, i) => {
+        setTimeout(() => {
+          document.getElementById(id).classList.add('active');
+        }, i * 300);
+      });
+    }
+  }, { threshold: 0.3 });
+  if (progressSection) progressObserver.observe(progressSection);
+
+  // Open first phase by default
+  document.getElementById('phase1').classList.add('open');
+</script>
+
+</body>
+</html>
